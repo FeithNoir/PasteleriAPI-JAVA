@@ -10,7 +10,7 @@ This project is a demonstration of a simple backend API following Domain-Driven 
 - **Framework:** Spring Boot 3
 - **Build Tool:** Maven
 - **Database:** SQLite
-- **Data Access:** JDBC
+- **Containerization:** Docker
 
 ## Project Structure
 
@@ -50,6 +50,8 @@ All endpoints are available under the base path `/api/ingredients`.
 
 ## How to Run the Application
 
+### Locally with Maven
+
 1.  **Prerequisites:**
     - Java 17 or later installed.
     - Apache Maven installed.
@@ -62,6 +64,26 @@ All endpoints are available under the base path `/api/ingredients`.
     ```bash
     mvn spring-boot:run
     ```
+
+### With Docker
+
+1.  **Prerequisites:**
+    - Docker installed and running.
+
+2.  **Build the Docker Image:**
+    Open a terminal in the project's root directory and run:
+    ```bash
+    docker build -t pastry-api .
+    ```
+
+3.  **Run the Docker Container:**
+    Once the image is built, run the following command to start the container:
+    ```bash
+    docker run -p 8080:8080 --name pastry-container -v "%cd%/database:/app/database" pastry-api
+    ```
+    - `-p 8080:8080`: Maps port 8080 from the container to port 8080 on your local machine.
+    - `--name pastry-container`: Assigns a name to the container for easier management.
+    - `-v "%cd%/database:/app/database"`: (Optional) Mounts a local `database` directory to persist the SQLite database file outside the container.
 
 4.  **Access the API:**
     The application will start on `http://localhost:8080`. You can now use a tool like Postman or `curl` to interact with the API endpoints listed above. The SQLite database file (`pastry_shop.db`) will be created automatically in the project's root directory.
